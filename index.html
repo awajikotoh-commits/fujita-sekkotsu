@@ -754,6 +754,7 @@
     }
     .cf-submit:hover { opacity: 0.9; transform: translateY(-1px); }
     .cf-note { font-size: 12px; color: var(--text-light); text-align: center; margin-top: 14px; }
+    .pp-open-inline { background: none; border: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
     .cf-success {
       display: none; text-align: center; padding: 40px 20px;
       color: var(--teal);
@@ -1269,7 +1270,7 @@
             <textarea name="message" placeholder="症状・ご質問など、お気軽にご記入ください。" required></textarea>
           </div>
           <button type="submit" class="cf-submit">送 信</button>
-          <p class="cf-note">※ご入力いただいた個人情報は、お問い合わせへの返答のみに使用します。</p>
+          <p class="cf-note">※ご入力いただいた個人情報は、お問い合わせへの返答のみに使用します。<br>くわしくは<button type="button" class="pp-open-inline">プライバシーポリシー</button>をご覧ください。</p>
         </form>
       </div>
     </div>
@@ -1358,7 +1359,7 @@
 
   // プライバシーポリシー モーダル
   const ppOverlay = document.getElementById('pp-overlay');
-  document.getElementById('pp-open').addEventListener('click', () => ppOverlay.classList.add('open'));
+  document.querySelectorAll('#pp-open, .pp-open-inline').forEach((b) => b.addEventListener('click', () => ppOverlay.classList.add('open')));
   document.getElementById('pp-close').addEventListener('click', () => ppOverlay.classList.remove('open'));
   ppOverlay.addEventListener('click', (e) => { if (e.target === ppOverlay) ppOverlay.classList.remove('open'); });
 
