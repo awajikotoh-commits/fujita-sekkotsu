@@ -530,6 +530,15 @@
       line-height: 1.8;
     }
 
+    /* ========== SPORTS ========== */
+    .sports .features-grid { grid-template-columns: repeat(3, 1fr); max-width: 1000px; margin: 0 auto; }
+    .sports .feature-card { text-align: left; }
+    .sports .feature-title { font-size: 17px; }
+    .sports .feature-text { font-size: 14px; color: rgba(255,255,255,0.78); }
+    .sports-cta { text-align: center; margin-top: 32px; }
+    .sports-cta a { display: inline-block; background: var(--teal-light); color: #fff; font-weight: 700; padding: 12px 28px; border-radius: 999px; text-decoration: none; }
+    @media (max-width: 900px) { .sports .features-grid { grid-template-columns: 1fr; } }
+
     /* ========== ACCESS ========== */
     .access { background: white; }
     .access-inner {
@@ -897,6 +906,7 @@
     </div>
   </a>
   <nav>
+    <a href="#sports">スポーツの方へ</a>
     <a href="#access">アクセス</a>
     <a href="#calendar">休診日</a>
     <a href="#services">施術内容</a>
@@ -919,11 +929,11 @@
     </h1>
     <p class="hero-sub">
       骨折・脱臼・打撲・捻挫・肉ばなれなど、<br>
-      お体の不調をしっかり診させていただきます。<br>
+      お体の状態をしっかり確かめて、施術します。<br>
       お気軽にご来院・ご相談ください。
     </p>
     <div class="hero-btns">
-      <a href="#access" class="btn-primary">診療時間・アクセス</a>
+      <a href="#access" class="btn-primary">受付時間・アクセス</a>
       <a href="#services" class="btn-secondary">施術内容を見る</a>
     </div>
   </div>
@@ -943,7 +953,7 @@
     <div class="info-icon">📅</div>
     <div class="info-text">
       <div class="label">CLOSED</div>
-      <div class="value">日曜 定休（祝日は予約診療）</div>
+      <div class="value">日曜 定休（祝日は予約制）</div>
     </div>
   </div>
   <div class="info-item">
@@ -962,12 +972,42 @@
   </div>
 </div>
 
+<!-- ========== SPORTS（スポーツをするお子さまと親御さんへ・2026-12-10追加） ========== -->
+<section class="features sports" id="sports">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-tag">For Sports</p>
+      <h2 class="section-title">試合の朝も、部活の前も。</h2>
+      <div class="divider"></div>
+      <p class="section-desc">スポーツをがんばるお子さまと、親御さんへ。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-num">01</div>
+        <div class="feature-title">試合の日の朝に、テーピング</div>
+        <p class="feature-text">大会や試合の日の朝、部活の前など、受付時間の外でも、できるかぎりご都合に合わせます。前もってお電話でご相談ください。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">02</div>
+        <div class="feature-title">練習のときから、同じテープで</div>
+        <p class="feature-text">練習のときから同じ巻き方に慣れておくと、試合の日も、いつもと同じように動きやすくなります。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-num">03</div>
+        <div class="feature-title">ケガを、がまんさせない</div>
+        <p class="feature-text">「これくらいなら」とがまんを続けると、長引くこともあります。痛みが続くときは、早めにご相談ください。ケガを防ぐための体の使い方もお伝えします。</p>
+      </div>
+    </div>
+    <p class="sports-cta reveal"><a href="tel:0762735005">お電話で相談する　076-273-5005</a></p>
+  </div>
+</section>
+
 <!-- ========== ACCESS ========== -->
 <section class="access" id="access">
   <div class="container">
     <div class="section-head reveal">
       <p class="section-tag">Access</p>
-      <h2 class="section-title">診療時間・アクセス</h2>
+      <h2 class="section-title">受付時間・アクセス</h2>
       <div class="divider"></div>
     </div>
     <div class="access-inner">
@@ -983,7 +1023,7 @@
             <td><a href="tel:0762735005" class="tel-plain">076-273-5005</a></td>
           </tr>
           <tr>
-            <td style="padding-top:18px;vertical-align:top;">診療時間</td>
+            <td style="padding-top:18px;vertical-align:top;">受付時間</td>
             <td style="padding-top:18px;">
               <div class="hours-table-wrap">
                 <table class="hours-table">
@@ -1022,7 +1062,7 @@
                     </tr>
                   </tbody>
                 </table>
-                <p class="hours-note">土曜は8:30〜14:30　／　定休日：日曜（祝日は予約診療）</p>
+                <p class="hours-note">土曜は8:30〜14:30　／　定休日：日曜（祝日は予約制）</p>
                 <p class="hours-note" style="margin-top:8px;">白山市内はもちろん、鶴来・松任方面からも通いやすい場所にあります。</p>
                 <p class="hours-note" style="margin-top:8px;">明光小学校・広陽小学校・北辰中学校区にお住まいの方も、お気軽にご来院ください。</p>
               </div>
@@ -1057,7 +1097,7 @@
       <p class="section-tag">Calendar</p>
       <h2 class="section-title">休診日カレンダー</h2>
       <div class="divider"></div>
-      <p class="section-desc">日曜は休診です。祝日は予約診療となります。毎月の予定をご確認ください。</p>
+      <p class="section-desc">日曜は休診です。祝日は予約制です。毎月の予定をご確認ください。</p>
     </div>
     <div class="hcal-wrap reveal">
       <div class="hcal-card">
@@ -1081,7 +1121,7 @@
         <div class="hcal-legend">
           <div class="legend-item"><div class="legend-dot closed"></div>休診日</div>
           <div class="legend-item"><div class="legend-dot temp"></div>臨時休診</div>
-          <div class="legend-item"><div class="legend-dot appt"></div>予約診療</div>
+          <div class="legend-item"><div class="legend-dot appt"></div>予約制</div>
           <div class="legend-item"><div class="legend-dot today"></div>今日</div>
         </div>
       </div>
@@ -1099,17 +1139,6 @@
       <p class="section-desc">急性の怪我から慢性的な痛みまで、<br>一人ひとりの症状に合わせた丁寧な施術を行います。</p>
     </div>
     <div class="services-grid">
-      <div class="service-card reveal">
-        <img
-          src="https://images.pexels.com/photos/15068316/pexels-photo-15068316.jpeg?auto=compress&cs=tinysrgb&w=600"
-          alt="骨折・脱臼・打撲・捻挫・肉ばなれ"
-          class="service-img" loading="lazy">
-        <div class="service-body">
-          <div class="service-icon"><i class="fa-solid fa-bone"></i></div>
-          <div class="service-name">骨折・脱臼・打撲・捻挫・肉ばなれ</div>
-          <p class="service-desc">スポーツや日常の怪我に素早く対応。早期回復を目指した施術を行います。</p>
-        </div>
-      </div>
       <div class="service-card reveal">
         <img
           src="https://images.pexels.com/photos/7339492/pexels-photo-7339492.jpeg?auto=compress&cs=tinysrgb&w=600"
@@ -1134,6 +1163,28 @@
       </div>
       <div class="service-card reveal">
         <img
+          src="https://images.pexels.com/photos/36780550/pexels-photo-36780550.jpeg?auto=compress&cs=tinysrgb&w=600"
+          alt="受付時間外の施術"
+          class="service-img" loading="lazy">
+        <div class="service-body">
+          <div class="service-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="service-name">受付時間外の施術</div>
+          <p class="service-desc">学校や部活動で受付時間中に来られない方、試合の日の朝にテーピングが必要な方は、お電話かお問い合わせフォームでご相談ください。ご都合に合わせて、できるかぎり対応します。</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <img
+          src="https://images.pexels.com/photos/15068316/pexels-photo-15068316.jpeg?auto=compress&cs=tinysrgb&w=600"
+          alt="骨折・脱臼・打撲・捻挫・肉ばなれ"
+          class="service-img" loading="lazy">
+        <div class="service-body">
+          <div class="service-icon"><i class="fa-solid fa-bone"></i></div>
+          <div class="service-name">骨折・脱臼・打撲・捻挫・肉ばなれ</div>
+          <p class="service-desc">スポーツや日常の怪我に素早く対応。早期回復を目指した施術を行います。</p>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <img
           src="https://images.pexels.com/photos/10102313/pexels-photo-10102313.jpeg?auto=compress&cs=tinysrgb&w=600"
           alt="交通事故施術"
           class="service-img" loading="lazy">
@@ -1154,17 +1205,6 @@
           <p class="service-desc">怪我により来院が困難な方はお気軽にご相談ください。自宅等にお伺いして施術、リハビリ、マッサージを行います。相談は、電話でもお問い合わせフォームでもどちらでも結構です。</p>
         </div>
       </div>
-      <div class="service-card reveal">
-        <img
-          src="https://images.pexels.com/photos/36780550/pexels-photo-36780550.jpeg?auto=compress&cs=tinysrgb&w=600"
-          alt="診療時間外の診療"
-          class="service-img" loading="lazy">
-        <div class="service-body">
-          <div class="service-icon"><i class="fa-solid fa-clock"></i></div>
-          <div class="service-name">診療時間外の診療</div>
-          <p class="service-desc">学校、部活動などで診療時間中の来院が困難な方はお問い合わせフォームでご連絡ください。ご都合に合わせて可能な限り対応します。</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1177,7 +1217,7 @@
         <p class="section-tag about-label">About</p>
         <h2 class="about-title">長年の経験で、<br>あなたの痛みに向き合います</h2>
         <p class="about-text">
-          30年以上の臨床経験を積み重ねてきた藤田接骨院では、急性の外傷、腰痛、関節の痛み、スポーツでの障害など幅広い症状に対応します。患者さまお一人おひとりの状態を丁寧に診て、
+          30年以上の施術経験を積み重ねてきた藤田接骨院では、急性の外傷、腰痛、関節の痛み、スポーツでの障害など幅広い症状に対応します。患者さまお一人おひとりの状態を丁寧に確かめ、
           その方に合った最善の施術をご提案します。
         </p>
         <p class="about-text">
@@ -1185,6 +1225,10 @@
           怪我の予防・日常のセルフケア・再発を防ぐためのリハビリやトレーニングにも力を入れ、
           症状が改善した後も安心して通い続けられる環境づくりを心がけています。
           地域の皆さまの健康を長くサポートできる接骨院でありたいと思っています。
+        </p>
+        <p class="about-text">
+          私の息子も、スポーツ（柔道）をしていました。試合当日の朝や練習の前に、何度もテーピングを巻いてきました。
+          部活やクラブチームでがんばるお子さまにも、同じように寄りそいたいと思っています。
         </p>
         <p class="about-text" style="text-align:right; margin-top:8px;">院長　藤田宏幸</p>
         <div class="about-stats">
@@ -1210,7 +1254,7 @@
       <div class="feature-card reveal">
         <div class="feature-num">01</div>
         <div class="feature-title">地域密着の安心感</div>
-        <p class="feature-text">白山市で長年診療を続ける地域に根ざした接骨院。地元の方々に支えられながら、信頼を積み重ねています。</p>
+        <p class="feature-text">白山市で長年施術を続ける地域に根ざした接骨院。地元の方々に支えられながら、信頼を積み重ねています。</p>
       </div>
       <div class="feature-card reveal">
         <div class="feature-num">02</div>
@@ -1224,8 +1268,8 @@
       </div>
       <div class="feature-card reveal">
         <div class="feature-num">04</div>
-        <div class="feature-title">通いやすい診療時間</div>
-        <p class="feature-text">仕事帰りにも立ち寄れる時間帯まで診療を行っております。必要に応じて、早朝・夜間・祝日等、予約対応します。</p>
+        <div class="feature-title">通いやすい受付時間</div>
+        <p class="feature-text">仕事帰りにも立ち寄れる時間帯まで受け付けています。必要に応じて、早朝・夜間・祝日等、予約対応します。</p>
       </div>
     </div>
   </div>
@@ -1333,6 +1377,7 @@
   </div>
   <p class="footer-address">〒920-2154 石川県白山市井口町い98番地7</p>
   <nav class="footer-nav">
+    <a href="#sports">スポーツの方へ</a>
     <a href="#access">アクセス</a>
     <a href="#calendar">休診日</a>
     <a href="#services">施術内容</a>
@@ -1503,7 +1548,7 @@
       if (isToday) cls += ' is-today';
       html += `<div class="${cls}">
         <span class="hcal-date">${d}</span>
-        ${tempClosed ? '<span class="hcal-badge badge-temp">臨時休診</span>' : closed ? '<span class="hcal-badge badge-closed">休診日</span>' : appointmentOnly ? '<span class="hcal-badge badge-appt">予約診療</span>' : ''}
+        ${tempClosed ? '<span class="hcal-badge badge-temp">臨時休診</span>' : closed ? '<span class="hcal-badge badge-closed">休診日</span>' : appointmentOnly ? '<span class="hcal-badge badge-appt">予約制</span>' : ''}
       </div>`;
     }
 
