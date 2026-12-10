@@ -656,6 +656,9 @@
     .badge-appt { background: #4a86e8; color: white; }
     .legend-dot.temp { background: #f59e0b; }
     .legend-dot.appt { background: #4a86e8; }
+    .badge-pm { background: #e8743b; color: white; }
+    .legend-dot.pm { background: #e8743b; }
+    .hcal-cell.is-pm-closed { background: #fff4ee; border-color: #f5c3a6; }
     .hcal-cell.is-appt { background: #f0f5ff; border-color: #bcd0f5; }
     /* お知らせバナー */
     .notice-bar {
@@ -1121,6 +1124,7 @@
         <div class="hcal-legend">
           <div class="legend-item"><div class="legend-dot closed"></div>休診日</div>
           <div class="legend-item"><div class="legend-dot temp"></div>臨時休診</div>
+          <div class="legend-item"><div class="legend-dot pm"></div>午後休診</div>
           <div class="legend-item"><div class="legend-dot appt"></div>予約制</div>
           <div class="legend-item"><div class="legend-dot today"></div>今日</div>
         </div>
@@ -1467,8 +1471,13 @@
 
   // 臨時的な休診日・年末年始（日曜以外で「休診日」として表示する日）
   const EXTRA_CLOSED = [
-    '2026-12-29', '2026-12-30', '2026-12-31',
+    '2026-12-31',
     '2027-01-01', '2027-01-02',
+  ];
+
+  // 午後だけ休診の日（午前は通常どおり。オレンジの「午後休診」バッジ）
+  const AFTERNOON_CLOSED = [
+    '2026-12-30',
   ];
   // =============================================
 
@@ -1481,6 +1490,9 @@
   function isTempClosed(d) {
     return TEMPORARY_CLOSED.includes(fmtDate(d));
   }
+  function isAfternoonClosed(d) {
+    return AFTERNOON_CLOSED.includes(fmtDate(d));
+  }
   function isAppointmentOnly(d) {
     return HOLIDAYS.has(fmtDate(d)) && !EXTRA_CLOSED.includes(fmtDate(d)) && d.getDay() !== 0;
   }
@@ -1488,15 +1500,16 @@
   // お知らせバナー（臨時休診が今日以降にあれば表示）
   function updateNoticeBar() {
     const today = new Date(); today.setHours(0,0,0,0);
-    const upcoming = TEMPORARY_CLOSED
-      .map(s => { const [y,m,d] = s.split('-'); return {str:s, date:new Date(y,m-1,d)}; })
+    const upcoming = TEMPORARY_CLOSED.map(s => ({str:s, pm:false}))
+      .concat(AFTERNOON_CLOSED.map(s => ({str:s, pm:true})))
+      .map(x => { const [y,m,d] = x.str.split('-'); return {str:x.str, pm:x.pm, date:new Date(y,m-1,d)}; })
       .filter(x => x.date >= today)
       .sort((a,b) => a.date - b.date);
     const bar = document.getElementById('notice-bar');
     if (upcoming.length > 0) {
       const notices = upcoming.map(x => {
         const [y,m,d] = x.str.split('-');
-        return `${parseInt(m)}月${parseInt(d)}日`;
+        return `${parseInt(m)}月${parseInt(d)}日${x.pm ? '（午後のみ）' : ''}`;
       }).join('・');
       bar.textContent = `⚠ 休診のお知らせ：${notices}。ご不便をおかけします。`;
       bar.classList.add('active');
@@ -1538,17 +1551,19 @@
       const closed= isClosed(date);
       const tempClosed = isTempClosed(date);
       const appointmentOnly = isAppointmentOnly(date);
+      const pmClosed = isAfternoonClosed(date);
       const isToday = date.getTime() === today.getTime();
       let cls = 'hcal-cell';
       if (dow === 0) cls += ' sun';
       else if (dow === 6) cls += ' sat';
       if (tempClosed) cls += ' is-temp-closed';
       else if (closed) cls += ' is-closed';
+      else if (pmClosed) cls += ' is-pm-closed';
       else if (appointmentOnly) cls += ' is-appt';
       if (isToday) cls += ' is-today';
       html += `<div class="${cls}">
         <span class="hcal-date">${d}</span>
-        ${tempClosed ? '<span class="hcal-badge badge-temp">臨時休診</span>' : closed ? '<span class="hcal-badge badge-closed">休診日</span>' : appointmentOnly ? '<span class="hcal-badge badge-appt">予約制</span>' : ''}
+        ${tempClosed ? '<span class="hcal-badge badge-temp">臨時休診</span>' : closed ? '<span class="hcal-badge badge-closed">休診日</span>' : pmClosed ? '<span class="hcal-badge badge-pm">午後休診</span>' : appointmentOnly ? '<span class="hcal-badge badge-appt">予約制</span>' : ''}
       </div>`;
     }
 
