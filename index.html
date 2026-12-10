@@ -1125,7 +1125,6 @@
           <div class="legend-item"><div class="legend-dot closed"></div>休診日</div>
           <div class="legend-item"><div class="legend-dot temp"></div>臨時休診</div>
           <div class="legend-item"><div class="legend-dot pm"></div>午後休診</div>
-          <div class="legend-item"><div class="legend-dot appt"></div>予約制</div>
           <div class="legend-item"><div class="legend-dot today"></div>今日</div>
         </div>
       </div>
@@ -1469,7 +1468,7 @@
   const TEMPORARY_CLOSED = [
   ];
 
-  // 年末年始など、予約も受けない休診日（赤い「休診日」バッジ）
+  // 日曜・祝日以外の休診日（年末年始など。赤い「休診日」バッジ）
   const EXTRA_CLOSED = [
     '2026-12-31',
     '2027-01-01', '2027-01-02',
@@ -1485,7 +1484,8 @@
   const fmtDate = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
 
   function isClosed(d) {
-    return EXTRA_CLOSED.includes(fmtDate(d));
+    // 日曜・祝日・年末年始などは赤い「休診日」（ご予約があれば対応する旨はカレンダーの説明文に書く）。2026-12-10 変更
+    return d.getDay() === 0 || HOLIDAYS.has(fmtDate(d)) || EXTRA_CLOSED.includes(fmtDate(d));
   }
   function isTempClosed(d) {
     return TEMPORARY_CLOSED.includes(fmtDate(d));
@@ -1494,8 +1494,8 @@
     return AFTERNOON_CLOSED.includes(fmtDate(d));
   }
   function isAppointmentOnly(d) {
-    // 日曜・祝日は休診だが、ご予約があれば対応（青い「予約制」バッジ）。2026-12-10 変更
-    return (d.getDay() === 0 || HOLIDAYS.has(fmtDate(d))) && !EXTRA_CLOSED.includes(fmtDate(d));
+    // 「予約制」バッジは使わない（2026-12-10 たけしさんの指示）
+    return false;
   }
 
   // お知らせバナー（臨時休診が今日以降にあれば表示）
