@@ -956,7 +956,7 @@
     <div class="info-icon">📅</div>
     <div class="info-text">
       <div class="label">CLOSED</div>
-      <div class="value">日曜 定休（祝日は予約制）</div>
+      <div class="value">日曜・祝日 休診（ご予約で対応）</div>
     </div>
   </div>
   <div class="info-item">
@@ -1065,7 +1065,7 @@
                     </tr>
                   </tbody>
                 </table>
-                <p class="hours-note">土曜は8:30〜14:30　／　定休日：日曜（祝日は予約制）</p>
+                <p class="hours-note">土曜は8:30〜14:30　／　日曜・祝日は休診（ご予約があれば対応します）</p>
                 <p class="hours-note" style="margin-top:8px;">白山市内はもちろん、鶴来・松任方面からも通いやすい場所にあります。</p>
                 <p class="hours-note" style="margin-top:8px;">明光小学校・広陽小学校・北辰中学校区にお住まいの方も、お気軽にご来院ください。</p>
               </div>
@@ -1100,7 +1100,7 @@
       <p class="section-tag">Calendar</p>
       <h2 class="section-title">休診日カレンダー</h2>
       <div class="divider"></div>
-      <p class="section-desc">日曜は休診です。祝日は予約制です。毎月の予定をご確認ください。</p>
+      <p class="section-desc">日曜・祝日は休診です（ご予約があれば対応します）。毎月の予定をご確認ください。</p>
     </div>
     <div class="hcal-wrap reveal">
       <div class="hcal-card">
@@ -1273,7 +1273,7 @@
       <div class="feature-card reveal">
         <div class="feature-num">04</div>
         <div class="feature-title">通いやすい受付時間</div>
-        <p class="feature-text">仕事帰りにも立ち寄れる時間帯まで受け付けています。必要に応じて、早朝・夜間・祝日等、予約対応します。</p>
+        <p class="feature-text">仕事帰りにも立ち寄れる時間帯まで受け付けています。必要に応じて、早朝・夜間・日曜・祝日も、ご予約で対応します。</p>
       </div>
     </div>
   </div>
@@ -1469,7 +1469,7 @@
   const TEMPORARY_CLOSED = [
   ];
 
-  // 臨時的な休診日・年末年始（日曜以外で「休診日」として表示する日）
+  // 年末年始など、予約も受けない休診日（赤い「休診日」バッジ）
   const EXTRA_CLOSED = [
     '2026-12-31',
     '2027-01-01', '2027-01-02',
@@ -1485,7 +1485,7 @@
   const fmtDate = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
 
   function isClosed(d) {
-    return d.getDay() === 0 || EXTRA_CLOSED.includes(fmtDate(d));
+    return EXTRA_CLOSED.includes(fmtDate(d));
   }
   function isTempClosed(d) {
     return TEMPORARY_CLOSED.includes(fmtDate(d));
@@ -1494,7 +1494,8 @@
     return AFTERNOON_CLOSED.includes(fmtDate(d));
   }
   function isAppointmentOnly(d) {
-    return HOLIDAYS.has(fmtDate(d)) && !EXTRA_CLOSED.includes(fmtDate(d)) && d.getDay() !== 0;
+    // 日曜・祝日は休診だが、ご予約があれば対応（青い「予約制」バッジ）。2026-12-10 変更
+    return (d.getDay() === 0 || HOLIDAYS.has(fmtDate(d))) && !EXTRA_CLOSED.includes(fmtDate(d));
   }
 
   // お知らせバナー（臨時休診が今日以降にあれば表示）
