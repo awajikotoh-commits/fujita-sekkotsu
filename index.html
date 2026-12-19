@@ -20,6 +20,8 @@
     "@type": "MedicalBusiness",
     "name": "藤田接骨院",
     "url": "https://awajikotoh-commits.github.io/fujita-sekkotsu/",
+    "logo": "https://awajikotoh-commits.github.io/fujita-sekkotsu/img/icon-512.png",
+    "sameAs": ["https://www.instagram.com/fujita.sekkotsuin/"],
     "telephone": "076-273-5005",
     "address": {
       "@type": "PostalAddress",
@@ -61,7 +63,8 @@
   <meta property="og:image" content="https://images.pexels.com/photos/275768/pexels-photo-275768.jpeg?auto=compress&cs=tinysrgb&w=1200">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a7f8f'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E藤%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icon-small.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
@@ -539,6 +542,28 @@
     .sports-cta a { display: inline-block; background: var(--teal-light); color: #fff; font-weight: 700; padding: 12px 28px; border-radius: 999px; text-decoration: none; }
     @media (max-width: 900px) { .sports .features-grid { grid-template-columns: 1fr; } }
 
+    /* ========== INSTAGRAM ========== */
+    .logo-icon { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; }
+    .insta { background: var(--warm); padding: 56px 40px; }
+    .insta-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; gap: 32px; }
+    .insta-icon { width: 120px; height: 120px; border-radius: 50%; flex-shrink: 0; display: block; }
+    .insta-body { flex: 1; }
+    .insta-title { font-family: 'Noto Serif JP', serif; font-size: 24px; color: var(--navy); line-height: 1.5; margin-bottom: 8px; }
+    .insta-text { font-size: 15px; line-height: 1.9; color: var(--text); }
+    .insta-btn { display: inline-flex; align-items: center; gap: 10px; background: #12558b; color: #fff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+    .insta-btn:hover { background: #0d4370; }
+    .footer-icon { width: 48px; height: 48px; border-radius: 10px; }
+    .footer-insta { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 14px; text-decoration: none; padding: 10px 16px; margin-bottom: 20px; }
+    .footer-insta:hover { text-decoration: underline; }
+    @media (max-width: 768px) {
+      .insta { padding: 48px 20px; }
+      .insta-inner { flex-direction: column; text-align: center; gap: 20px; }
+      .insta-icon { width: 104px; height: 104px; }
+      .insta-title { font-size: 22px; }
+      footer .footer-nav { flex-wrap: wrap; gap: 12px 22px; }
+      .footer-nav a { white-space: nowrap; }
+    }
+
     /* ========== ACCESS ========== */
     .access { background: white; }
     .access-inner {
@@ -670,7 +695,8 @@
       font-size: 14px;
       font-weight: 500;
       position: relative;
-      z-index: 100;
+      z-index: 1;
+      margin-top: 64px; /* 上に固定のヘッダー（ロゴ・電話番号）と重ならないように */
     }
     .notice-bar.active { display: block; }
     .hcal-cell.is-today .hcal-date {
@@ -794,6 +820,7 @@
       color: white;
       font-weight: 700;
     }
+    .footer-find { font-size: 11px; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
     .footer-address {
       font-size: 13px;
       margin-bottom: 24px;
@@ -882,6 +909,9 @@
       .gallery-item:first-child { grid-column: span 3; grid-row: span 1; height: 260px; }
     }
 
+    /* ロゴのアイコンを入れた分、せまい画面ではメニューを出さない */
+    @media (max-width: 960px) { header nav { display: none; } }
+
     @media (max-width: 768px) {
       header { padding: 0 20px; }
       nav { display: none; }
@@ -903,6 +933,7 @@
 <!-- ========== HEADER ========== -->
 <header>
   <a href="#" class="logo">
+    <img class="logo-icon" src="img/icon-small.png" alt="" width="44" height="44">
     <div class="logo-text">
       <div class="main">藤田接骨院</div>
       <div class="sub">FUJITA SEKKOTSU-IN</div>
@@ -1002,6 +1033,18 @@
       </div>
     </div>
     <p class="sports-cta reveal"><a href="tel:0762735005">お電話で相談する　076-273-5005</a></p>
+  </div>
+</section>
+
+<!-- ========== INSTAGRAM（2026-12-19追加） ========== -->
+<section class="insta" id="instagram">
+  <div class="insta-inner reveal">
+    <img class="insta-icon" src="img/icon-512.png" alt="藤田接骨院のInstagramのアイコン" width="120" height="120" loading="lazy">
+    <div class="insta-body">
+      <h2 class="insta-title">Instagramをはじめました</h2>
+      <p class="insta-text">試合の朝のテーピングのことや、<br>受付時間・場所のご案内をのせています。</p>
+    </div>
+    <a class="insta-btn" href="https://www.instagram.com/fujita.sekkotsuin/" target="_blank" rel="noopener">Instagramを見る</a>
   </div>
 </section>
 
@@ -1376,6 +1419,7 @@
 <!-- ========== FOOTER ========== -->
 <footer>
   <div class="footer-logo">
+    <img class="footer-icon" src="img/icon-small.png" alt="" width="48" height="48" loading="lazy">
     <div class="footer-name">藤田接骨院</div>
   </div>
   <p class="footer-address">〒920-2154 石川県白山市井口町い98番地7</p>
@@ -1387,6 +1431,8 @@
     <a href="#about">院長について</a>
     <a href="#contact">お問い合わせ</a>
   </nav>
+  <div><a class="footer-insta" href="https://www.instagram.com/fujita.sekkotsuin/" target="_blank" rel="noopener">Instagram　@fujita.sekkotsuin</a></div>
+  <p class="footer-find">「ふじせこ」「フジセコ」でお探しの方も、こちらです。</p>
   <p class="footer-copy">© 2026 藤田接骨院 All Rights Reserved.</p>
   <button class="pp-link" id="pp-open">プライバシーポリシー</button>
 </footer>
