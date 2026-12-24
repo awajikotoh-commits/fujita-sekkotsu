@@ -5,6 +5,13 @@
   <!-- Google アナリティクス -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9FWM5C88Y1"></script>
   <script>
+    // 自分の端末を数えない：アドレスの最後に ?notrack=1 を付けて1回開くと、その端末のブラウザは数えなくなる（?notrack=0 で元に戻る）
+    try {
+      var _nt = new URLSearchParams(location.search).get('notrack');
+      if (_nt === '1') localStorage.setItem('fujita_notrack', '1');
+      if (_nt === '0') localStorage.removeItem('fujita_notrack');
+      if (localStorage.getItem('fujita_notrack') === '1') window['ga-disable-G-9FWM5C88Y1'] = true;
+    } catch (e) {}
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
