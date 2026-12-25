@@ -549,6 +549,22 @@
     .sports-cta a { display: inline-block; background: var(--teal-light); color: #fff; font-weight: 700; padding: 12px 28px; border-radius: 999px; text-decoration: none; }
     @media (max-width: 900px) { .sports .features-grid { grid-template-columns: 1fr; } }
 
+    /* ========== NEWS（お知らせ・2026-12-25追加） ========== */
+    .news { background: var(--white); padding: 72px 40px; }
+    .news .section-head { margin-bottom: 32px; }
+    .news-list { list-style: none; max-width: 820px; margin: 0 auto; border-top: 1px solid #e3e8ec; }
+    .news-list li { display: flex; gap: 16px; align-items: baseline; padding: 18px 8px; border-bottom: 1px solid #e3e8ec; }
+    .news-list time { flex: none; width: 6.5em; font-size: 14px; color: var(--text-light); }
+    .news-tag { flex: none; font-size: 12px; font-weight: 700; padding: 2px 12px; border-radius: 999px; background: var(--teal); color: #fff; }
+    .news-tag.holiday { background: #e57373; }
+    .news-list p { margin: 0; font-size: 15px; line-height: 1.8; }
+    .news-list a { color: var(--teal); text-decoration: underline; white-space: nowrap; }
+    @media (max-width: 768px) {
+      .news { padding: 56px 20px; }
+      .news-list li { flex-wrap: wrap; gap: 6px 12px; padding: 16px 4px; }
+      .news-list p { width: 100%; }
+    }
+
     /* ========== INSTAGRAM ========== */
     .logo-icon { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; }
     .insta { background: var(--warm); padding: 56px 40px; }
@@ -1012,6 +1028,18 @@
     </div>
   </div>
 </div>
+
+<!-- ========== NEWS（お知らせ・2026-12-25追加。中身は下のスクリプトの NEWS で更新） ========== -->
+<section class="news" id="news">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-tag">News</p>
+      <h2 class="section-title">お知らせ</h2>
+      <div class="divider"></div>
+    </div>
+    <ul class="news-list reveal" id="news-list"></ul>
+  </div>
+</section>
 
 <!-- ========== SPORTS（スポーツをするお子さまと親御さんへ・2026-12-10追加） ========== -->
 <section class="features sports" id="sports">
@@ -1515,7 +1543,7 @@
   // =============================================
 
   // =============================================
-  // 臨時休診日 ← ここに日付を追加するだけでOK
+  // 臨時休診日（急に決まった休み）← ここに日付を追加するだけでOK。7日前から上に黄色の帯が出ます
   // 例: '2026-05-10', '2026-06-03',
   const TEMPORARY_CLOSED = [
   ];
@@ -1530,6 +1558,16 @@
   const AFTERNOON_CLOSED = [
     '2026-12-30',
   ];
+  // =============================================
+
+  // =============================================
+  // お知らせ ← 新しいものを1行足すだけでOK（新しい順に3件だけ表示されます）
+  // tag は 'お知らせ' か '休診日'。文の中にリンク（<a href="...">）も書けます
+  // ※毎月の「○月の休診日」は、上の休診日の設定から自動で作られます（ここに書かなくてOK）
+  const NEWS = [
+    { date: '2026-12-19', tag: 'お知らせ', text: 'Instagramをはじめました。試合の朝のテーピングのことや、受付時間・場所のご案内をのせています。<a href="https://www.instagram.com/fujita.sekkotsuin/" target="_blank" rel="noopener">Instagramを見る</a>' },
+  ];
+  const NEWS_SHOW = 3;
   // =============================================
 
   const pad2 = n => String(n).padStart(2,'0');
@@ -1550,13 +1588,14 @@
     return false;
   }
 
-  // お知らせバナー（臨時休診が今日以降にあれば表示）
+  // お知らせバナー（黄色の帯）：急に決まった臨時休診（TEMPORARY_CLOSED）が7日以内にあるときだけ表示。
+  // 前もって決まっている休み（EXTRA_CLOSED・AFTERNOON_CLOSED）は、お知らせ欄とカレンダーで伝えるので帯には出さない（2026-12-25 たけしさん指示）
   function updateNoticeBar() {
     const today = new Date(); today.setHours(0,0,0,0);
+    const limit = new Date(today); limit.setDate(today.getDate() + 7);
     const upcoming = TEMPORARY_CLOSED.map(s => ({str:s, pm:false}))
-      .concat(AFTERNOON_CLOSED.map(s => ({str:s, pm:true})))
       .map(x => { const [y,m,d] = x.str.split('-'); return {str:x.str, pm:x.pm, date:new Date(y,m-1,d)}; })
-      .filter(x => x.date >= today)
+      .filter(x => x.date >= today && x.date <= limit)
       .sort((a,b) => a.date - b.date);
     const bar = document.getElementById('notice-bar');
     if (upcoming.length > 0) {
@@ -1687,6 +1726,49 @@
 
   initHcal();
   updateNoticeBar();
+  // ---- お知らせ欄（毎月の休診日のお知らせは自動） ----
+  const WEEK = ['日','月','火','水','木','金','土'];
+  // その月の「第3木曜日の翌週月曜日」（翌月のカレンダーを出す日）
+  function calendarSwitchDate(y, m) {
+    let count = 0;
+    for (let d = 1; d <= 31; d++) {
+      const dt = new Date(y, m, d);
+      if (dt.getDay() === 4 && ++count === 3) return new Date(y, m, d + 4);
+    }
+  }
+  function monthlyHolidayNews(y, m) {
+    const full = [], pm = [];
+    const last = new Date(y, m + 1, 0).getDate();
+    for (let d = 1; d <= last; d++) {
+      const dt = new Date(y, m, d), s = fmtDate(dt), w = WEEK[dt.getDay()];
+      if (dt.getDay() === 0) continue; // ふつうの日曜は「日曜日」とまとめて書く
+      if (HOLIDAYS.has(s)) full.push(`${d}日（${w}・祝）`);
+      else if (EXTRA_CLOSED.includes(s) || TEMPORARY_CLOSED.includes(s)) full.push(`${d}日（${w}）`);
+      else if (AFTERNOON_CLOSED.includes(s)) pm.push(`${d}日（${w}）`);
+    }
+    let text = `${m + 1}月は、日曜日${full.length ? '・' + full.join('・') : ''}が休診です。`;
+    if (pm.length) text += `${pm.join('・')}は午後のみ休診です。`;
+    text += ' <a href="#calendar">休診日カレンダーを見る</a>';
+    const pub = calendarSwitchDate(m === 0 ? y - 1 : y, m === 0 ? 11 : m - 1);
+    return { date: fmtDate(pub), tag: '休診日', text };
+  }
+  function renderNews() {
+    const el = document.getElementById('news-list');
+    if (!el) return;
+    const now = new Date();
+    const items = NEWS.slice();
+    // 休診日のお知らせは1か月分だけ。来月のカレンダーが出たら来月の分にかわる（前の月の分は出さない）
+    const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const hm = CALENDAR_VISIBLE_UNTIL === `${next.getFullYear()}-${pad2(next.getMonth() + 1)}` ? next : now;
+    items.push(monthlyHolidayNews(hm.getFullYear(), hm.getMonth()));
+    items.sort((a, b) => b.date.localeCompare(a.date));
+    el.innerHTML = items.slice(0, NEWS_SHOW).map(n =>
+      `<li><time datetime="${n.date}">${n.date.replace(/-/g, '.')}</time>` +
+      `<span class="news-tag${n.tag === '休診日' ? ' holiday' : ''}">${n.tag}</span><p>${n.text}</p></li>`
+    ).join('');
+  }
+  renderNews();
+
 
   // お問い合わせフォーム送信
   const contactForm = document.getElementById('contact-form');
